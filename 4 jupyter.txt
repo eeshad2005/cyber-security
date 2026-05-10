@@ -1,0 +1,41 @@
+# Experiment 4 — Intrusion Detection System (IDS)
+
+!pip install pandas
+
+import pandas as pd
+
+logs = {
+    'IP_Address': [
+        '192.168.1.1',
+        '192.168.1.5',
+        '10.0.0.2',
+        '192.168.1.100',
+        '172.16.0.3'
+    ],
+    
+    'Status': [
+        'Normal',
+        'Failed Login',
+        'Normal',
+        'Multiple Failed Login',
+        'Normal'
+    ]
+}
+
+df = pd.DataFrame(logs)
+
+print(df)
+
+suspicious = df[df['Status'] != 'Normal']
+
+print("Suspicious Activities Detected:\n")
+
+print(suspicious)
+
+for index, row in suspicious.iterrows():
+    print("ALERT!")
+    print("Suspicious IP:", row['IP_Address'])
+    print("Activity:", row['Status'])
+    print()
+
+print("Total Intrusion Attempts:", len(suspicious))

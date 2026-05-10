@@ -1,0 +1,92 @@
+Experiment 4 — Intrusion Detection System (IDS) on Ubuntu Linux
+Step 1
+
+Open Terminal
+
+Step 2
+
+Update packages
+
+sudo apt update
+Step 3
+
+Install pip
+
+sudo apt install python3-pip -y
+Step 4
+
+Install pandas
+
+pip3 install pandas
+Step 5
+
+Create project folder
+
+mkdir exp4
+Step 6
+
+Go inside folder
+
+cd exp4
+Step 7
+
+Create Python file
+
+nano ids.py
+Step 8
+
+Paste code
+
+import pandas as pd
+
+logs = {
+    'IP_Address': [
+        '192.168.1.1',
+        '192.168.1.5',
+        '10.0.0.2',
+        '192.168.1.100',
+        '172.16.0.3'
+    ],
+
+    'Status': [
+        'Normal',
+        'Failed Login',
+        'Normal',
+        'Multiple Failed Login',
+        'Normal'
+    ]
+}
+
+df = pd.DataFrame(logs)
+
+print("Network Logs:\n")
+print(df)
+
+suspicious = df[df['Status'] != 'Normal']
+
+print("\nSuspicious Activities:\n")
+print(suspicious)
+
+print("\nIntrusion Alerts:\n")
+
+for index, row in suspicious.iterrows():
+    print("ALERT!")
+    print("Suspicious IP:", row['IP_Address'])
+    print("Activity:", row['Status'])
+    print()
+
+print("Total Intrusion Attempts:", len(suspicious))
+Step 9
+
+Save file
+
+Press:
+
+CTRL + O
+Enter
+CTRL + X
+Step 10
+
+Run program
+
+python3 ids.py

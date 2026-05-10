@@ -1,0 +1,18 @@
+# Experiment 1 — Packet Sniffing using Scapy
+
+!pip install scapy
+
+from scapy.all import *
+
+packets = sniff(count=5)
+
+packets.summary()
+
+from scapy.all import *
+
+print("Starting Packet Sniffing...")
+
+packets = sniff(count=5)
+
+print("\nPacket Summary:")
+packets.summary()

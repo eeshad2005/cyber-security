@@ -1,0 +1,21 @@
+# Experiment 2 — DoS / IP Spoofing / DNS Attack Concepts
+
+!pip install scapy
+
+from scapy.all import *
+
+source_ip = "127.0.0.1"
+target_ip = "127.0.0.1"
+
+ip_packet = IP(src=source_ip, dst=target_ip)
+tcp_packet = TCP(sport=1234, dport=80)
+
+packet = ip_packet / tcp_packet
+
+send(packet)
+
+print("Packet sent successfully")
+
+packet.show()
+
+print("Experiment completed successfully")

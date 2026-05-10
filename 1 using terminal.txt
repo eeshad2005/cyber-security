@@ -1,0 +1,60 @@
+Step 1
+
+Open Terminal
+
+Step 2
+
+Update packages
+
+sudo apt update
+Step 3
+
+Install pip
+
+sudo apt install python3-pip -y
+Step 4
+
+Install Scapy
+
+pip3 install scapy
+Step 5
+
+Create project folder
+
+mkdir exp1
+Step 6
+
+Go inside folder
+
+cd exp1
+Step 7
+
+Create Python file
+
+nano sniff.py
+Step 8
+
+Paste code
+
+from scapy.all import *
+
+print("Starting Packet Sniffing...")
+
+packets = sniff(count=5)
+
+print("\nPacket Summary:")
+packets.summary()
+Step 9
+
+Save file
+
+Press:
+
+CTRL + O
+Enter
+CTRL + X
+Step 10
+
+Run program
+
+sudo python3 sniff.py
